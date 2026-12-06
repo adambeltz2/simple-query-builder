@@ -100,13 +100,20 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--s
 /* schema table cards */
 .tc{background:var(--surface);border:1px solid var(--border);border-radius:7px;margin-bottom:6px;overflow:hidden;transition:border-color .15s var(--ease),box-shadow .15s var(--ease)}
 .tc:hover{border-color:rgba(61,143,255,.4);box-shadow:var(--shadow-sm)}
-.tch{padding:6px 10px;font-size:11px;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer;border-bottom:1px solid var(--border)}
+.tch{padding:7px 10px;font-size:11px;font-weight:700;display:flex;align-items:center;gap:7px;cursor:pointer;border-bottom:1px solid var(--border)}
 .tch.on-canvas{color:var(--accent);border-color:rgba(79,255,176,.2)}
 .tch.off-canvas{color:var(--blue)}
-.tch-name{flex:1}
-.tch-meta{font-size:9px;color:var(--muted);font-weight:400}
+.tch-icon{width:16px;height:16px;border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;font-weight:800}
+.tch-toggle{font-size:10px;flex-shrink:0;width:10px;text-align:center}
+.tch-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tch-meta{font-size:9px;color:var(--muted);font-weight:600;background:rgba(255,255,255,.04);border-radius:8px;padding:2px 7px}
+body.light .tch-meta{background:rgba(20,24,40,.05)}
 .tcols{padding:2px 0}
-.tci{display:flex;align-items:center;gap:4px;padding:3px 10px;font-size:10px;font-family:var(--mono);color:var(--muted)}
+.tci{display:flex;align-items:center;gap:4px;padding:4px 10px;font-size:10px;font-family:var(--mono);color:var(--muted);transition:background .1s var(--ease)}
+.tci:nth-child(even){background:rgba(255,255,255,.015)}
+body.light .tci:nth-child(even){background:rgba(20,24,40,.015)}
+.tci:hover{background:rgba(255,255,255,.04)}
+body.light .tci:hover{background:rgba(20,24,40,.04)}
 .tci-name{color:var(--text)}
 .tci-type{font-size:9px}
 .icon-pk{color:var(--gold);font-size:8px}
@@ -190,7 +197,8 @@ body.light .sc:hover{border-color:rgba(20,24,40,.16)}
 .col-check:hover{color:var(--accent)}
 .col-check input{accent-color:var(--accent);cursor:pointer;flex-shrink:0}
 .col-check-type{color:var(--muted);font-size:9px;margin-left:2px}
-.es{text-align:center;color:var(--muted);padding:14px;font-size:11px}
+.es{text-align:center;color:var(--muted);padding:18px 14px;font-size:11px;border:1px dashed var(--border);border-radius:7px;background:rgba(255,255,255,.015)}
+body.light .es{background:rgba(20,24,40,.015)}
 
 /* right panel */
 .tabs{display:flex;gap:2px;background:var(--bg);border-radius:5px;padding:2px;margin-bottom:8px}
@@ -467,7 +475,7 @@ Use '↙ Parse SQL' in topbar for SELECT queries."></textarea>
 
     <div id="tResults" class="hidden">
       <div id="runMsg"></div>
-      <div id="resultsArea"><div class="es">Run a query to see results</div></div>
+      <div id="resultsArea"><div class="es">▦ Run a query to fill the result</div></div>
       <div class="row hidden" id="exportRow" style="margin-top:6px">
         <button class="btn sm" id="btnExportCsv" style="flex:1">⇩ CSV</button>
         <button class="btn sm" id="btnExportJson" style="flex:1">⇩ JSON</button>
@@ -545,8 +553,8 @@ Use '↙ Parse SQL' in topbar for SELECT queries."></textarea>
 // ══════════════════════════════════════════════════════
 // VERSION
 // ══════════════════════════════════════════════════════
-const APP_VERSION = "0.8.0";
-const BUILD_DATE  = "2026-11-23";
+const APP_VERSION = "0.9.0";
+const BUILD_DATE  = "2026-12-06";
 
 
 // ══════════════════════════════════════════════════════
@@ -1460,6 +1468,13 @@ canvasArea().addEventListener('mousedown', e => {
 // ══════════════════════════════════════════════════════
 const NODE_COLORS = ['#4fffb0', '#3d8fff', '#ff6b6b', '#f59e0b', '#c792ea', '#f78c6c'];
 
+// deterministic per-table icon color for schema cards — same table always gets the same color
+function tableIconColor(name) {
+  let h = 5381;
+  for (let i = 0; i < name.length; i++) h = ((h * 33) ^ name.charCodeAt(i)) >>> 0;
+  return NODE_COLORS[h % NODE_COLORS.length];
+}
+
 function hideCtxMenu() { document.getElementById('ctxMenu').classList.add('hidden'); }
 
 function showCtxMenu(x, y, kind, tname) {
@@ -1552,9 +1567,10 @@ function renderSchema() {
     const on = !!S.nodes[t];
     return `<div class="tc">
       <div class="tch ${on ? 'on-canvas' : 'off-canvas'}" onclick="toggleCanvas('${t}')">
-        <span>${on ? '✓' : '+'}</span>
+        <span class="tch-icon" style="background:${tableIconColor(t)}">${t.slice(0,1).toUpperCase()}</span>
         <span class="tch-name">${t}</span>
         <span class="tch-meta">${(S.tables[t] || []).length} cols</span>
+        <span class="tch-toggle">${on ? '✓' : '+'}</span>
       </div>
       <div class="tcols">${(S.tables[t] || []).map(c =>
       `<div class="tci"><span class="tci-name">${c.name}</span><span class="tci-type"> ${c.type}</span>${c.pk ? '<span class="icon-pk" style="margin-left:auto">🔑</span>' : c.fk ? '<span class="icon-fk" style="margin-left:auto">FK</span>' : ''}</div>`
@@ -1961,7 +1977,7 @@ function renderResultsTable() {
   if (!lastResult) return;
   const { columns, values, editTable, pkCol, pkIdx } = lastResult;
   const editable = !!(editTable && pkCol);
-  area.innerHTML = `<div class="res-wrap"><table>
+  area.innerHTML = `<div class="sl">▦ Query Result</div><div class="res-wrap"><table>
     <thead><tr>${columns.map(c => `<th>${c}</th>`).join('')}</tr></thead>
     <tbody>${values.map((r, ri) => `<tr>${r.map((v, ci) => {
       const canEdit = editable && ci !== pkIdx;

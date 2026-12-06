@@ -6,6 +6,20 @@ Versioning follows [Semantic Versioning](https://semver.org/) from `0.x.y`.
 
 ---
 
+## [0.9.0] — 2026-12-06
+
+### Changed — schema and results card restyle
+Visual-only pass inspired by a cleaner card layout seen elsewhere (icon-badge headers, meta pills, friendlier empty states):
+- Schema table cards now show a small colored icon badge (deterministic per table name, same table always gets the same color) next to the table name, and the column-count indicator is now a pill badge instead of plain text.
+- Schema column rows get subtle zebra striping and a hover highlight.
+- The Results tab's empty state is a dashed-border placeholder card ("▦ Run a query to fill the result") instead of plain centered text, and a populated results table now gets a small "▦ Query Result" label above it.
+- No layout/structure changes — the existing left/center/right panel split and all element IDs are unchanged.
+
+### Testing
+Added `tests/schema-result-cards.spec.js` covering the icon badge, its deterministic color, the column-count pill, and the results empty-state text. Full suite (83 tests) passes.
+
+---
+
 ## [0.8.0] — 2026-11-23
 
 ### Added

@@ -114,6 +114,7 @@ The workflow itself (added in I-001) was correct — `actions/deploy-pages` coul
 | I-002 | Test fixture `test/sample_schema.sql` | `tests/fixture-schema.spec.js` |
 | B-009 | Debug panel duplicate `id` attribute made `#debugOut` unreachable | `tests/debug-panel.spec.js` |
 | B-010 | Dialect toggle didn't change the Import DDL sample/placeholder; added Snowflake/Oracle/DuckDB dialects | `tests/dialect-aware-sample.spec.js` |
+| — | Schema card icon badges + meta pills, zebra-striped columns, friendlier results empty state | `tests/schema-result-cards.spec.js` |
 | F-017 | Export query results as CSV | `tests/export-csv.spec.js` |
 | F-021 | Load an existing `.sqlite`/`.db` file | `tests/load-db-file.spec.js` |
 | I-001 | GitHub Actions deploy to Pages | — (manual verification only) |
