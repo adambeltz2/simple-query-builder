@@ -8,6 +8,11 @@ All tracked bugs, features, and infrastructure items are resolved. The live app 
 
 ## 🐛 Active Bugs
 
+### B-011 — Dialect toggle's click handler used an unscoped `.dbtn` selector ✅ Fixed
+**Root cause:** the SQLite/MySQL/PostgreSQL/… dialect toggle wired its click handler with `document.querySelectorAll('.dbtn')` — a bare class selector matching every `.dbtn` on the page, not just the ones inside `#dtoggle`. Harmless while `.dbtn` was only used there, but it silently broke the moment a second control (the Query Grid builder's Grid/Sections toggle) reused the same class for visual consistency: whichever wiring ran later in the script overwrote the other's `onclick`, and the "on" class got toggled across both toggles' buttons together.
+
+**Fix (2026-12-10):** scoped both the selector and the "on" class management to `#dtoggle .dbtn`. Caught while adding tests for the new Grid/Sections toggle (`tests/query-grid-builder.spec.js`).
+
 ### B-010 — Dialect toggle didn't affect the Import DDL sample/placeholder ✅ Fixed
 **Root cause:** `S.dialect` was only read by `q()` (identifier quoting), the dialect-mismatch note on Run, and the "Get schema" command box inside the Schema tools accordion. The "Import DDL or sqlite_master output" textarea's placeholder text and the "Sample" button's loaded DDL were both hardcoded to SQLite syntax regardless of the selected dialect, so switching to MySQL/PostgreSQL visibly changed nothing in the main import box.
 
@@ -154,3 +159,5 @@ The workflow itself (added in I-001) was correct — `actions/deploy-pages` coul
 | F-023 | Subqueries in FROM | `tests/subquery-in-from.spec.js` |
 | F-027 | Undo/redo for canvas changes | `tests/undo-redo.spec.js` |
 | F-028 | Responsive/mobile layout | `tests/responsive-mobile-layout.spec.js` |
+| F-038 | Query Grid builder — an Access-style QBE grid as an alternate (default) view onto the same query state as the stacked sections | `tests/query-grid-builder.spec.js` |
+| B-011 | Dialect toggle's `.dbtn` selector collided with the new Grid/Sections toggle | — |

@@ -36,6 +36,7 @@ test.describe('Load an existing .sqlite/.db file (F-021)', () => {
   test('uploading a file populates the schema panel and allows querying it', async ({ page }) => {
     await page.route('**/sql-wasm.js', route => route.fulfill({ contentType: 'application/javascript', body: FAKE_SQLJS }));
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
 
     const fakeDbJson = JSON.stringify({
       sqls: ['CREATE TABLE widgets (id INTEGER PRIMARY KEY, label TEXT)'],
@@ -64,6 +65,7 @@ test.describe('Load an existing .sqlite/.db file (F-021)', () => {
   test('drop zone accepts a file via drag-and-drop', async ({ page }) => {
     await page.route('**/sql-wasm.js', route => route.fulfill({ contentType: 'application/javascript', body: FAKE_SQLJS }));
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
 
     const fakeDbJson = JSON.stringify({
       sqls: ['CREATE TABLE items (id INTEGER PRIMARY KEY)'],

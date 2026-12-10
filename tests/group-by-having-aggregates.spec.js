@@ -4,6 +4,7 @@ const { test, expect } = require('@playwright/test');
 test.describe('Aggregate functions in SELECT (F-007)', () => {
   test('applying an aggregate function wraps the column in the generated SQL', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');
@@ -20,6 +21,7 @@ test.describe('Aggregate functions in SELECT (F-007)', () => {
 test.describe('GROUP BY / HAVING (F-006)', () => {
   test('adding a GROUP BY column and a HAVING condition generates the correct clauses', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');
@@ -45,6 +47,7 @@ test.describe('GROUP BY / HAVING (F-006)', () => {
 
   test('HAVING section is disabled until a GROUP BY column exists', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');

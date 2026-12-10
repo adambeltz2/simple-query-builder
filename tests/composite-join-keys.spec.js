@@ -4,6 +4,7 @@ const { test, expect } = require('@playwright/test');
 test.describe('Composite (multi-column) join keys (F-033)', () => {
   test('adding a second AND pair to a join generates a multi-column ON clause', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.fill('#ddlIn', `
       CREATE TABLE a (id INTEGER PRIMARY KEY, x INTEGER, y INTEGER);
       CREATE TABLE b (id INTEGER PRIMARY KEY, x INTEGER, y INTEGER);
@@ -30,6 +31,7 @@ test.describe('Composite (multi-column) join keys (F-033)', () => {
 
   test('removing the extra pair drops it from the ON clause', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.fill('#ddlIn', `
       CREATE TABLE a (id INTEGER PRIMARY KEY, x INTEGER, y INTEGER);
       CREATE TABLE b (id INTEGER PRIMARY KEY, x INTEGER, y INTEGER);

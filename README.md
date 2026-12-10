@@ -3,7 +3,7 @@
 A browser-native visual SQL query builder. No backend, no build step, no dependencies to install. Drop `index.html` anywhere and open it.
 
 [![GitHub Pages](https://img.shields.io/badge/hosted-GitHub%20Pages-blue)](https://adambeltz2.github.io/simple-query-builder/)
-![Version](https://img.shields.io/badge/version-0.9.0-green)
+![Version](https://img.shields.io/badge/version-0.10.0-green)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-support-ffdd00?logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/adambeltz)
 
@@ -41,6 +41,10 @@ Queries can be run immediately against an in-browser SQLite database powered by 
 - Undo/redo (Ctrl+Z / Ctrl+Shift+Z) for table add/remove/move, join changes, and column toggles
 
 ### Query Builder
+Two interchangeable views on the same query — a **Grid** (default) and **Sections** toggle above the builder:
+- **Query Grid** — an Access-style query-by-example grid: each selected field is one column, with Field / Table / Sort / Show / Criteria / Or rows (plus a toggleable Total row for Group By / aggregates) read left-to-right. Uncheck "Show" to keep a field as a filter without including it in the output.
+- **Sections** — the original stacked From / Joins / Select Columns / Where / Group By / Order-Limit-Distinct / Advanced (Having, Union) cards.
+
 - **FROM** — pick the base table
 - **JOIN** — type selector (INNER / LEFT / RIGHT / FULL OUTER / CROSS) with column pickers; syncs with canvas joins
 - **SELECT** — checkbox column picker grouped by table, with optional column aliases and aggregate functions (`COUNT`/`SUM`/`AVG`/`MIN`/`MAX`)

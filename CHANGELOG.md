@@ -6,6 +6,25 @@ Versioning follows [Semantic Versioning](https://semver.org/) from `0.x.y`.
 
 ---
 
+## [0.10.0] — 2026-12-10
+
+### Added — Query Grid builder (F-038)
+A second, Access-style way to build a query, alongside the existing stacked From/Joins/Columns/Where/Group By sections:
+- A **Grid / Sections** toggle above the builder (defaults to Grid; persisted in `localStorage`). Both views edit the exact same query state (`S.selCols`, `S.wheres`, `S.groupBy`, `S.having`, `S.orderCol`, …) and feed the same unchanged `buildSQL()` — switching views never loses or duplicates anything.
+- Each selected field becomes one column in a spreadsheet-style grid with **Field / Table / Sort / Show / Criteria / Or** rows (plus a toggleable **Total** row for Group By / aggregate functions), read left-to-right the way Microsoft Access's query design grid works — the whole shape of the query (what's selected, how it's sorted, what's filtered, and what's filtered-but-hidden) is visible at once instead of spread across separate collapsible sections.
+- **Criteria-only columns**: unchecking a column's "Show" box keeps it in the grid as a filter — it still appears in `WHERE` (or `HAVING`, if the column is aggregated) but drops out of the `SELECT` list, mirroring a real Access power-user move.
+- **Or row**: a second criteria row OR'd against the first (`(a AND b) OR (c AND d)`, via SQL's own AND/OR precedence — no extra parens needed). Scoped to exactly one Or row for this release; a WHERE clause built in Sections view with explicit grouping parens or more than two OR-branches is detected as "complex" and shown as a read-only notice in the grid rather than being silently mis-edited.
+- **Total row**: picking "Group By" or an aggregate function (Count/Sum/Avg/Min/Max) for a column routes it to `S.groupBy`/`S.colAgg` exactly as the existing Group By / Select Columns sections already do; a Criteria value on an aggregated column correctly becomes a `HAVING` condition instead of `WHERE`.
+- From, Joins, Order/Limit/Distinct, and the Having/Union "Advanced" accordion are shared cards that physically move between the two views (not duplicated), so there's a single source of truth for each control regardless of which view is active.
+
+### Fixed
+- The dialect toggle's click handler was wired with a bare `.dbtn` selector, which also matched (and silently overrode) any other button reusing that class — exposed by adding the new Grid/Sections toggle, which reuses `.dbtn` for visual consistency. Scoped both the dialect toggle's query and its "on" class management to `#dtoggle .dbtn`.
+
+### Testing
+Added `tests/query-grid-builder.spec.js` (9 tests) covering the default view, add/remove fields, Sort, Show-unchecked-but-filtered, Group By + aggregates, HAVING routing, the Or row, cross-view state consistency, and the complex-WHERE notice. Updated 19 existing spec files to switch to Sections view at the top of each test (one extra click), since those tests target the stacked UI that's no longer the default. Full suite (92 tests) passes.
+
+---
+
 ## [0.9.0] — 2026-12-06
 
 ### Changed — schema and results card restyle

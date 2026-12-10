@@ -28,6 +28,7 @@ test.describe('Query history (F-019)', () => {
   test('running a query logs it to history, and Re-run works', async ({ page }) => {
     await page.route('**/sql-wasm.js', route => route.fulfill({ contentType: 'application/javascript', body: FAKE_SQLJS }));
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');
@@ -50,6 +51,7 @@ test.describe('Query history (F-019)', () => {
   test('Clear History empties the list', async ({ page }) => {
     await page.route('**/sql-wasm.js', route => route.fulfill({ contentType: 'application/javascript', body: FAKE_SQLJS }));
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');

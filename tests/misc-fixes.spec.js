@@ -29,6 +29,7 @@ test.describe('B-007: dialect mismatch note on Run', () => {
   test('shows an info note when running with a non-SQLite dialect selected', async ({ page }) => {
     await page.route('**/sql-wasm.js', route => route.fulfill({ contentType: 'application/javascript', body: FAKE_SQLJS }));
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');
@@ -41,6 +42,7 @@ test.describe('B-007: dialect mismatch note on Run', () => {
   test('shows no note when running with the default SQLite dialect', async ({ page }) => {
     await page.route('**/sql-wasm.js', route => route.fulfill({ contentType: 'application/javascript', body: FAKE_SQLJS }));
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');
@@ -54,6 +56,7 @@ test.describe('B-008: Clear DB still succeeds normally', () => {
   test('Clear DB reports success when there are no drop errors', async ({ page }) => {
     await page.route('**/sql-wasm.js', route => route.fulfill({ contentType: 'application/javascript', body: FAKE_SQLJS }));
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('button[data-t="seed"]');
     await page.fill('#seedIn', 'CREATE TABLE t1 (id INTEGER);');
     await page.click('#btnSeed');

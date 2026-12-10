@@ -27,6 +27,7 @@ test.describe('EXPLAIN QUERY PLAN view (F-035)', () => {
   test('shows the query plan and hides export buttons', async ({ page }) => {
     await page.route('**/sql-wasm.js', route => route.fulfill({ contentType: 'application/javascript', body: FAKE_SQLJS }));
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');
@@ -40,6 +41,7 @@ test.describe('EXPLAIN QUERY PLAN view (F-035)', () => {
 test.describe('Dark/light theme toggle (F-026)', () => {
   test('toggles the light class and persists the choice across reloads', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await expect(page.locator('body')).not.toHaveClass(/light/);
     await page.click('#btnTheme');
     await expect(page.locator('body')).toHaveClass(/light/);

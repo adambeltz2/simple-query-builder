@@ -4,6 +4,7 @@ const { test, expect } = require('@playwright/test');
 test.describe('Save/restore canvas layout (F-014)', () => {
   test('a manually dragged node position is restored after removing and re-adding it', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');
@@ -30,6 +31,7 @@ test.describe('Save/restore canvas layout (F-014)', () => {
 test.describe('Named saved schemas (F-034)', () => {
   test('saving, clearing, and loading a named schema restores it', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#discSchemaTools summary');
@@ -49,6 +51,7 @@ test.describe('Named saved schemas (F-034)', () => {
 test.describe('Save query state across refresh (F-029)', () => {
   test('re-parsing the same schema after a reload restores the WHERE/FROM state', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');
@@ -73,6 +76,7 @@ test.describe('Share query via URL (F-030)', () => {
     test.skip(browserName !== 'chromium', 'clipboard-read permission is only granted on Chromium');
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');

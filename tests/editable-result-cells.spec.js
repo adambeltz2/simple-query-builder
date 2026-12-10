@@ -35,6 +35,7 @@ test.describe('Editable result cells (F-020)', () => {
   test('clicking a non-PK cell edits it and issues an UPDATE for single-table queries', async ({ page }) => {
     await page.route('**/sql-wasm.js', route => route.fulfill({ contentType: 'application/javascript', body: FAKE_SQLJS }));
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.fill('#ddlIn', 'CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT);');
     await page.click('#btnParse');
     await page.click('#btnAddAll');
@@ -58,6 +59,7 @@ test.describe('Editable result cells (F-020)', () => {
   test('the primary key cell itself is not editable', async ({ page }) => {
     await page.route('**/sql-wasm.js', route => route.fulfill({ contentType: 'application/javascript', body: FAKE_SQLJS }));
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.fill('#ddlIn', 'CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT);');
     await page.click('#btnParse');
     await page.click('#btnAddAll');

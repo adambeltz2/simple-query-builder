@@ -4,6 +4,7 @@ const { test, expect } = require('@playwright/test');
 test.describe('Subquery support in WHERE (F-008)', () => {
   test('the subquery modal edits an IN condition value and reflects it in generated SQL', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');
@@ -26,6 +27,7 @@ test.describe('Subquery support in WHERE (F-008)', () => {
 
   test('Escape closes the subquery modal without applying changes', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');

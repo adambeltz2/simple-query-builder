@@ -4,6 +4,7 @@ const { test, expect } = require('@playwright/test');
 test.describe('Column aliases (F-009)', () => {
   test('checking a column reveals an alias input, and the alias appears as AS in generated SQL', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');
@@ -21,6 +22,7 @@ test.describe('Column aliases (F-009)', () => {
 
   test('unchecking a column hides its alias input and drops the alias from the SQL', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');

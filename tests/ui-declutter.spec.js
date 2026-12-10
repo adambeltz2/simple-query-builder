@@ -4,6 +4,7 @@ const { test, expect } = require('@playwright/test');
 test.describe('Progressive-disclosure UI cleanup (v0.6.0)', () => {
   test('schema tools (get-command, import/export, saved schemas) are collapsed by default', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await expect(page.locator('#discSchemaTools')).not.toHaveJSProperty('open', true);
     await expect(page.locator('#schemaCmdOut')).toBeHidden();
     await expect(page.locator('#btnExportSchemaJson')).toBeHidden();
@@ -16,6 +17,7 @@ test.describe('Progressive-disclosure UI cleanup (v0.6.0)', () => {
 
   test('advanced query clauses (Having, Union) are collapsed by default', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await expect(page.locator('#discAdvanced')).not.toHaveJSProperty('open', true);
     await expect(page.locator('#btnAddHaving')).toBeHidden();
     await expect(page.locator('#unionType')).toBeHidden();
@@ -28,6 +30,7 @@ test.describe('Progressive-disclosure UI cleanup (v0.6.0)', () => {
 
   test('core builder sections (From, Joins, Select Columns, Where) remain visible without expanding anything', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await expect(page.locator('#fromSel')).toBeVisible();
     await expect(page.locator('#btnAddJoin')).toBeVisible();
     await expect(page.locator('#colSel')).toBeVisible();

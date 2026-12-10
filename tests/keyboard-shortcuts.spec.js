@@ -4,6 +4,7 @@ const { test, expect } = require('@playwright/test');
 test.describe('Keyboard shortcuts (F-025)', () => {
   test('Escape closes the Parse SQL modal', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnPasteSQL');
     await expect(page.locator('#sqlModal')).toBeVisible();
     await page.keyboard.press('Escape');
@@ -12,6 +13,7 @@ test.describe('Keyboard shortcuts (F-025)', () => {
 
   test('clicking a canvas node selects it, and Delete removes it', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');
@@ -26,6 +28,7 @@ test.describe('Keyboard shortcuts (F-025)', () => {
 
   test('Delete key does nothing when focus is in a text field', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');
@@ -40,6 +43,7 @@ test.describe('Keyboard shortcuts (F-025)', () => {
     test.skip(browserName !== 'chromium', 'clipboard-read permission is only granted on Chromium');
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');

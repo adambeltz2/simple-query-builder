@@ -4,6 +4,7 @@ const { test, expect } = require('@playwright/test');
 test.describe('Multiple WHERE condition groups (F-011)', () => {
   test('toggling ( and ) on rows produces a grouped (A AND B) OR (C AND D) clause', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');
