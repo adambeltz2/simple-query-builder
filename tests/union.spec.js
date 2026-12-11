@@ -4,6 +4,7 @@ const { test, expect } = require('@playwright/test');
 test.describe('UNION / UNION ALL (F-010)', () => {
   test('selecting UNION ALL and typing a second query appends it to the generated SQL', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');
@@ -24,6 +25,7 @@ test.describe('UNION / UNION ALL (F-010)', () => {
 
   test('selecting "none" removes the union clause', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');

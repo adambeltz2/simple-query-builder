@@ -4,12 +4,14 @@ const { test, expect } = require('@playwright/test');
 test.describe('Core smoke path', () => {
   test('loads with an empty schema', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await expect(page).toHaveTitle('SimpleQuery');
     await expect(page.locator('#tblBadge')).toHaveText('0');
   });
 
   test('Sample button loads DDL and Parse extracts tables + FKs', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await expect(page.locator('#ddlIn')).not.toHaveValue('');
     await page.click('#btnParse');
@@ -19,6 +21,7 @@ test.describe('Core smoke path', () => {
 
   test('adding a table to canvas and picking a FROM table generates SQL', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');
@@ -29,6 +32,7 @@ test.describe('Core smoke path', () => {
 
   test('WHERE values containing an apostrophe are escaped in the generated SQL (B-005)', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');

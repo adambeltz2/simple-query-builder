@@ -27,6 +27,7 @@ window.initSqlJs = function() { return Promise.resolve({ Database: FakeDatabase 
 test.describe('Export parsed schema as JSON (F-001)', () => {
   test('downloads a JSON file with tables/fks/views after parsing', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#discSchemaTools summary');
@@ -46,6 +47,7 @@ test.describe('Export parsed schema as JSON (F-001)', () => {
 test.describe('Upload a .sql file (F-005)', () => {
   test('uploading a .sql file parses it the same as pasting', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.setInputFiles('#sqlFileInput', {
       name: 'schema.sql',
       mimeType: 'text/plain',
@@ -60,6 +62,7 @@ test.describe('Export results as JSON (F-018)', () => {
   test('downloads a JSON array of row objects after running a query', async ({ page }) => {
     await page.route('**/sql-wasm.js', route => route.fulfill({ contentType: 'application/javascript', body: FAKE_SQLJS }));
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');

@@ -4,6 +4,7 @@ const { test, expect } = require('@playwright/test');
 test.describe('WHERE type-mismatch hints (F-036)', () => {
   test('warns when comparing a TEXT column to a bare number', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');
@@ -17,6 +18,7 @@ test.describe('WHERE type-mismatch hints (F-036)', () => {
 
   test('warns when comparing a numeric column to a non-numeric value', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');
@@ -30,6 +32,7 @@ test.describe('WHERE type-mismatch hints (F-036)', () => {
 
   test('no hint when types line up', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');
@@ -45,6 +48,7 @@ test.describe('WHERE type-mismatch hints (F-036)', () => {
 test.describe('SQL->Visual alias resolution warnings (F-024)', () => {
   test('warns when a query references a table not in the loaded schema', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     // No schema loaded yet.
     await page.click('#btnPasteSQL');
     await page.fill('#sqlPaste', 'SELECT u.id FROM unknown_table u WHERE u.id = 1');
@@ -55,6 +59,7 @@ test.describe('SQL->Visual alias resolution warnings (F-024)', () => {
 
   test('no warning when the referenced table is in the loaded schema', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnPasteSQL');

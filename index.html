@@ -200,6 +200,20 @@ body.light .sc:hover{border-color:rgba(20,24,40,.16)}
 .es{text-align:center;color:var(--muted);padding:18px 14px;font-size:11px;border:1px dashed var(--border);border-radius:7px;background:rgba(255,255,255,.015)}
 body.light .es{background:rgba(20,24,40,.015)}
 
+/* query grid builder (F-038) */
+.qgrid{border-collapse:collapse;font-size:10px;white-space:nowrap}
+.qgrid th,.qgrid td{border:1px solid var(--border);padding:5px 8px;vertical-align:middle}
+.qgrid .qg-label{font-family:var(--mono);color:var(--muted);background:rgba(255,255,255,.02);position:sticky;left:0;font-weight:700;text-transform:uppercase;font-size:9px;letter-spacing:.5px}
+.qgrid thead th{background:var(--surface)}
+.qgrid .qg-fieldhead{display:flex;flex-direction:column;gap:3px;align-items:stretch}
+.qgrid .qg-fieldname{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-weight:700}
+.qgrid .qg-rm{cursor:pointer;color:var(--muted);font-size:10px;margin-left:auto}
+.qgrid .qg-rm:hover{color:var(--red)}
+.qgrid .qg-crit{display:flex;gap:3px;align-items:center}
+.qgrid .qg-crit select{max-width:56px}
+.qgrid .qg-crit input{width:70px}
+.qgrid .qg-note{font-size:10px;color:var(--muted);font-style:italic}
+
 /* right panel */
 .tabs{display:flex;gap:2px;background:var(--bg);border-radius:5px;padding:2px;margin-bottom:8px}
 .tab{padding:4px 10px;border-radius:3px;font-size:10px;font-weight:600;cursor:pointer;color:var(--muted);border:none;background:transparent;font-family:var(--sans);transition:all .15s}
@@ -376,76 +390,98 @@ Use '↙ Parse SQL' in topbar for SELECT queries."></textarea>
 
   <div class="builder" style="padding-bottom:28px">
 
-    <div class="sc">
-      <div class="sc-h">From / Base Table</div>
-      <div class="sc-b" style="display:flex;align-items:center;gap:7px">
-        <span class="kwd">FROM</span>
-        <select class="si" id="fromSel" style="flex:1"><option value="">— select table —</option></select>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px">
+      <span class="sl" style="margin:0">Query Builder</span>
+      <div class="dtoggle" id="builderViewToggle">
+        <button class="dbtn" data-v="grid">Grid</button>
+        <button class="dbtn" data-v="sections">Sections</button>
       </div>
     </div>
 
-    <div class="sc">
-      <div class="sc-h">Joins <button class="btn xs" id="btnAddJoin">+ Add</button></div>
-      <div class="sc-b" id="joinList"><div class="es">No joins yet — drag between column dots or click + Add</div></div>
-    </div>
-
-    <div class="sc">
-      <div class="sc-h">Select Columns
-        <div class="row"><button class="btn xs" id="btnSelAll">All</button><button class="btn xs" id="btnSelNone">None</button></div>
-      </div>
-      <div class="sc-b" id="colSel"><div class="es">Choose a FROM table first</div></div>
-    </div>
-
-    <div class="sc">
-      <div class="sc-h">Where Conditions <button class="btn xs" id="btnAddWhere">+ Add</button></div>
-      <div class="sc-b" id="whereList"><div class="es">No conditions yet</div></div>
-    </div>
-
-    <div class="sc">
-      <div class="sc-h">Group By <button class="btn xs" id="btnAddGroupBy">+ Add</button></div>
-      <div class="sc-b" id="groupByList"><div class="es">No GROUP BY columns</div></div>
-    </div>
-
-    <div class="sc">
-      <div class="sc-h">Order / Limit / Distinct</div>
-      <div class="sc-b" style="display:flex;flex-direction:column;gap:6px">
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-          <span class="kwd">ORDER BY</span>
-          <select class="si" id="orderCol" style="flex:1"><option value="">— none —</option></select>
-          <select class="si" id="orderDir"><option>ASC</option><option>DESC</option></select>
+    <div id="builderSections" class="hidden">
+      <div class="sc" id="cardSelectColumns">
+        <div class="sc-h">Select Columns
+          <div class="row"><button class="btn xs" id="btnSelAll">All</button><button class="btn xs" id="btnSelNone">None</button></div>
         </div>
-        <div style="display:flex;align-items:center;gap:8px">
-          <span class="kwd">LIMIT</span>
-          <input type="number" class="ni" id="limitVal" placeholder="none" min="1"/>
-          <span class="kwd">DISTINCT</span>
-          <input type="checkbox" id="chkDist" style="accent-color:var(--accent)"/>
+        <div class="sc-b" id="colSel"><div class="es">Choose a FROM table first</div></div>
+      </div>
+
+      <div class="sc">
+        <div class="sc-h">Where Conditions <button class="btn xs" id="btnAddWhere">+ Add</button></div>
+        <div class="sc-b" id="whereList"><div class="es">No conditions yet</div></div>
+      </div>
+
+      <div class="sc">
+        <div class="sc-h">Group By <button class="btn xs" id="btnAddGroupBy">+ Add</button></div>
+        <div class="sc-b" id="groupByList"><div class="es">No GROUP BY columns</div></div>
+      </div>
+    </div>
+
+    <div id="builderGrid">
+      <div class="sc" id="cardFrom">
+        <div class="sc-h">From / Base Table</div>
+        <div class="sc-b" style="display:flex;align-items:center;gap:7px">
+          <span class="kwd">FROM</span>
+          <select class="si" id="fromSel" style="flex:1"><option value="">— select table —</option></select>
         </div>
       </div>
-    </div>
 
-    <details class="disc" id="discAdvanced">
-      <summary>Advanced (Having, Union)</summary>
-      <div class="disc-b" style="display:flex;flex-direction:column;gap:9px">
-
-    <div class="sc">
-      <div class="sc-h">Having <button class="btn xs" id="btnAddHaving">+ Add</button></div>
-      <div class="sc-b" id="havingList"><div class="es">Add a GROUP BY column first</div></div>
-    </div>
-
-    <div class="sc">
-      <div class="sc-h">Union</div>
-      <div class="sc-b" style="display:flex;flex-direction:column;gap:6px">
-        <select class="si" id="unionType">
-          <option value="">— none —</option>
-          <option value="UNION">UNION</option>
-          <option value="UNION ALL">UNION ALL</option>
-        </select>
-        <textarea class="ddl-ta hidden" id="unionQuery" rows="4" placeholder="SELECT ... second query to combine with UNION"></textarea>
+      <div class="sc" id="cardJoins">
+        <div class="sc-h">Joins <button class="btn xs" id="btnAddJoin">+ Add</button></div>
+        <div class="sc-b" id="joinList"><div class="es">No joins yet — drag between column dots or click + Add</div></div>
       </div>
-    </div>
 
+      <div class="sc" id="gridQueryCard">
+        <div class="sc-h">Query Grid
+          <div class="row">
+            <button class="btn xs" id="btnGridTotals">Σ Totals</button>
+            <select class="si" id="gridAddField" style="max-width:150px"><option value="">+ Add field…</option></select>
+          </div>
+        </div>
+        <div class="sc-b" id="gridTable" style="overflow-x:auto;padding:11px 0 11px 11px"></div>
       </div>
-    </details>
+
+      <div class="sc" id="cardOrderLimit">
+        <div class="sc-h">Order / Limit / Distinct</div>
+        <div class="sc-b" style="display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <span class="kwd">ORDER BY</span>
+            <select class="si" id="orderCol" style="flex:1"><option value="">— none —</option></select>
+            <select class="si" id="orderDir"><option>ASC</option><option>DESC</option></select>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="kwd">LIMIT</span>
+            <input type="number" class="ni" id="limitVal" placeholder="none" min="1"/>
+            <span class="kwd">DISTINCT</span>
+            <input type="checkbox" id="chkDist" style="accent-color:var(--accent)"/>
+          </div>
+        </div>
+      </div>
+
+      <details class="disc" id="discAdvanced">
+        <summary>Advanced (Having, Union)</summary>
+        <div class="disc-b" style="display:flex;flex-direction:column;gap:9px">
+
+      <div class="sc">
+        <div class="sc-h">Having <button class="btn xs" id="btnAddHaving">+ Add</button></div>
+        <div class="sc-b" id="havingList"><div class="es">Add a GROUP BY column first</div></div>
+      </div>
+
+      <div class="sc">
+        <div class="sc-h">Union</div>
+        <div class="sc-b" style="display:flex;flex-direction:column;gap:6px">
+          <select class="si" id="unionType">
+            <option value="">— none —</option>
+            <option value="UNION">UNION</option>
+            <option value="UNION ALL">UNION ALL</option>
+          </select>
+          <textarea class="ddl-ta hidden" id="unionQuery" rows="4" placeholder="SELECT ... second query to combine with UNION"></textarea>
+        </div>
+      </div>
+
+        </div>
+      </details>
+    </div>
 
   </div>
 </div>
@@ -553,8 +589,8 @@ Use '↙ Parse SQL' in topbar for SELECT queries."></textarea>
 // ══════════════════════════════════════════════════════
 // VERSION
 // ══════════════════════════════════════════════════════
-const APP_VERSION = "0.9.0";
-const BUILD_DATE  = "2026-12-06";
+const APP_VERSION = "0.10.0";
+const BUILD_DATE  = "2026-12-10";
 
 
 // ══════════════════════════════════════════════════════
@@ -578,6 +614,7 @@ const S = {
   fromTable: '',
   orderCol: '', orderDir: 'ASC', limit: '', distinct: false,
   zoom: 1, panX: 0, panY: 0,
+  builderView: 'grid', gridShowTotals: false,
 };
 
 let DB = null;
@@ -1911,7 +1948,213 @@ document.getElementById('unionType').onchange = e => {
 };
 document.getElementById('unionQuery').oninput = e => { S.unionQuery = e.target.value; renderSQL(); };
 
-function renderSQL() { document.getElementById('sqlOut').innerHTML = hl(buildSQL()); saveQueryState(); }
+function renderSQL() {
+  document.getElementById('sqlOut').innerHTML = hl(buildSQL());
+  saveQueryState();
+  if (S.builderView === 'grid') renderBuilderGrid();
+}
+
+// ══════════════════════════════════════════════════════
+// QUERY GRID BUILDER (F-038) — an Access-style QBE grid as an
+// alternate view onto the exact same state the stacked sections
+// edit (S.selCols/colAliases/colAgg/wheres/groupBy/having/orderCol).
+// buildSQL() is untouched; this is a second renderer + a focused
+// set of mutators that keep that shared state consistent.
+// ══════════════════════════════════════════════════════
+function placeSharedBuilderCards(view) {
+  const target = document.getElementById(view === 'grid' ? 'builderGrid' : 'builderSections');
+  const cardFrom = document.getElementById('cardFrom');
+  const cardJoins = document.getElementById('cardJoins');
+  const cardOrderLimit = document.getElementById('cardOrderLimit');
+  const discAdvanced = document.getElementById('discAdvanced');
+  const anchor = view === 'grid' ? document.getElementById('gridQueryCard') : document.getElementById('cardSelectColumns');
+  target.insertBefore(cardFrom, anchor);
+  target.insertBefore(cardJoins, anchor);
+  target.appendChild(cardOrderLimit);
+  target.appendChild(discAdvanced);
+}
+
+function switchBuilderView(view) {
+  S.builderView = view;
+  placeSharedBuilderCards(view);
+  document.getElementById('builderSections').classList.toggle('hidden', view !== 'sections');
+  document.getElementById('builderGrid').classList.toggle('hidden', view !== 'grid');
+  document.querySelectorAll('#builderViewToggle .dbtn').forEach(b => b.classList.toggle('on', b.dataset.v === view));
+  try { localStorage.setItem('qc-builder-view', view); } catch (e) {}
+  if (view === 'grid') renderBuilderGrid();
+}
+document.querySelectorAll('#builderViewToggle .dbtn').forEach(b => { b.onclick = () => switchBuilderView(b.dataset.v); });
+
+function gridColumns() {
+  const cols = [...S.selCols];
+  const extra = [];
+  const seen = new Set(cols);
+  const addExtra = key => { if (key && !seen.has(key)) { seen.add(key); extra.push(key); } };
+  S.wheres.forEach(w => addExtra(w.col));
+  S.groupBy.forEach(addExtra);
+  S.having.forEach(h => addExtra(h.col));
+  return [...cols, ...extra];
+}
+
+function whereRowGroups() {
+  const groups = [[]];
+  S.wheres.forEach((w, i) => {
+    if (i > 0 && w.logic === 'OR') groups.push([]);
+    groups[groups.length - 1].push(w);
+  });
+  return groups;
+}
+
+function whereIsGridSimple() {
+  if (S.wheres.some(w => w.open || w.close)) return false;
+  if (S.wheres.some(w => w.col && !CRIT_OPS.includes(w.op))) return false;
+  return whereRowGroups().length <= 2;
+}
+
+function rebuildWheresFromGroups(groups) {
+  const flat = [];
+  groups.forEach((g, gi) => {
+    g.forEach((w, wi) => { flat.push({ ...w, logic: gi === 0 ? 'AND' : (wi === 0 ? 'OR' : 'AND') }); });
+  });
+  S.wheres = flat;
+}
+
+window.gridRemoveField = key => {
+  pushUndoSnapshot();
+  S.selCols.delete(key); delete S.colAliases[key]; delete S.colAgg[key];
+  S.wheres = S.wheres.filter(w => w.col !== key);
+  S.groupBy = S.groupBy.filter(g => g !== key);
+  S.having = S.having.filter(h => h.col !== key);
+  if (S.orderCol === key) S.orderCol = '';
+  renderColSel(); renderWheres(); renderGroupByList(); updateOrderSel(); renderSQL();
+};
+
+window.gridSetSort = (key, dir) => {
+  if (dir) { S.orderCol = key; S.orderDir = dir; document.getElementById('orderDir').value = dir; }
+  else if (S.orderCol === key) { S.orderCol = ''; }
+  updateOrderSel(); renderSQL();
+};
+
+window.gridSetTotal = (key, val) => {
+  if (val === 'GROUP') { delete S.colAgg[key]; if (!S.groupBy.includes(key)) S.groupBy.push(key); }
+  else if (val) { S.groupBy = S.groupBy.filter(g => g !== key); S.colAgg[key] = val; }
+  else { delete S.colAgg[key]; S.groupBy = S.groupBy.filter(g => g !== key); S.having = S.having.filter(h => h.col !== key); }
+  renderColSel(); renderGroupByList(); renderSQL();
+};
+
+window.gridSetCriteria = (key, row, field, value) => {
+  if (S.colAgg[key]) {
+    let h = S.having.find(x => x.col === key);
+    if (!h) { h = { aggFunc: S.colAgg[key], col: key, op: '=', val: '', logic: S.having.length ? 'AND' : 'AND' }; S.having.push(h); }
+    h[field] = value; h.aggFunc = S.colAgg[key];
+    if (!h.val && !['IS NULL', 'IS NOT NULL'].includes(h.op)) S.having = S.having.filter(x => x !== h);
+    renderHavingList(); renderSQL();
+    return;
+  }
+  if (row > 1 || !whereIsGridSimple()) return;
+  const groups = whereRowGroups();
+  while (groups.length < row + 1) groups.push([]);
+  let entry = groups[row].find(w => w.col === key);
+  if (!entry) { entry = { col: key, op: '=', val: '' }; groups[row].push(entry); }
+  entry[field] = value;
+  if (!entry.val && !['IS NULL', 'IS NOT NULL'].includes(entry.op)) groups[row] = groups[row].filter(w => w !== entry);
+  while (groups.length > 1 && groups[groups.length - 1].length === 0) groups.pop();
+  rebuildWheresFromGroups(groups);
+  renderWheres(); renderSQL();
+};
+
+document.getElementById('btnGridTotals').onclick = () => { S.gridShowTotals = !S.gridShowTotals; renderBuilderGrid(); };
+document.getElementById('gridAddField').onchange = function () {
+  if (this.value) { toggleColCB(this.value, true); this.value = ''; }
+};
+
+const TOTAL_LABELS = { '': '(none)', GROUP: 'Group By', COUNT: 'Count', SUM: 'Sum', AVG: 'Avg', MIN: 'Min', MAX: 'Max' };
+const CRIT_OPS = ['=', '!=', '<', '>', '<=', '>=', 'LIKE', 'IS NULL', 'IS NOT NULL'];
+
+function renderBuilderGrid() {
+  const el = document.getElementById('gridTable');
+  if (S.groupBy.filter(Boolean).length || Object.keys(S.colAgg).length) S.gridShowTotals = true;
+  document.getElementById('btnGridTotals').classList.toggle('pri', S.gridShowTotals);
+
+  const addSel = document.getElementById('gridAddField');
+  const cols = gridColumns();
+  const already = new Set(cols);
+  addSel.innerHTML = '<option value="">+ Add field…</option>' + getAllCols().filter(c => !already.has(c)).map(c => `<option value="${c}">${c}</option>`).join('');
+
+  if (!cols.length) { el.innerHTML = '<div class="es">No fields yet — add one from the "+ Add field" picker above, or check a column on canvas</div>'; return; }
+
+  const simple = whereIsGridSimple();
+  const groups = simple ? whereRowGroups() : [];
+  const rowLabels = ['Field', 'Table'];
+  if (S.gridShowTotals) rowLabels.push('Total');
+  rowLabels.push('Sort', 'Show', 'Criteria', 'Or');
+
+  let html = '<table class="qgrid"><tbody>';
+
+  // Field row
+  html += '<tr><td class="qg-label">Field</td>' + cols.map(key => {
+    const [t, c] = key.split('.');
+    const color = tableIconColor(t);
+    const alias = S.colAliases[key] || '';
+    return `<td><div class="qg-fieldhead">
+      <div class="qg-fieldname"><span style="width:8px;height:8px;border-radius:2px;background:${color};flex-shrink:0"></span>${c}<span class="qg-rm" onclick="gridRemoveField('${key}')" title="Remove field">✕</span></div>
+      <input class="ti" placeholder="alias" value="${alias}" style="font-size:9px" oninput="updColAlias('${key}',this.value)"/>
+    </div></td>`;
+  }).join('') + '</tr>';
+
+  // Table row
+  html += '<tr><td class="qg-label">Table</td>' + cols.map(key => `<td class="mono" style="color:var(--muted)">${key.split('.')[0]}</td>`).join('') + '</tr>';
+
+  // Total row (toggleable)
+  if (S.gridShowTotals) {
+    html += '<tr><td class="qg-label">Total</td>' + cols.map(key => {
+      const cur = S.colAgg[key] ? S.colAgg[key] : (S.groupBy.includes(key) ? 'GROUP' : '');
+      return `<td><select class="si" onchange="gridSetTotal('${key}',this.value)">${Object.keys(TOTAL_LABELS).map(v => `<option value="${v}"${v === cur ? ' selected' : ''}>${TOTAL_LABELS[v]}</option>`).join('')}</select></td>`;
+    }).join('') + '</tr>';
+  }
+
+  // Sort row
+  html += '<tr><td class="qg-label">Sort</td>' + cols.map(key => {
+    const cur = S.orderCol === key ? S.orderDir : '';
+    return `<td><select class="si" onchange="gridSetSort('${key}',this.value)">
+      <option value=""${!cur ? ' selected' : ''}>—</option>
+      <option value="ASC"${cur === 'ASC' ? ' selected' : ''}>Ascending</option>
+      <option value="DESC"${cur === 'DESC' ? ' selected' : ''}>Descending</option>
+    </select></td>`;
+  }).join('') + '</tr>';
+
+  // Show row
+  html += '<tr><td class="qg-label">Show</td>' + cols.map(key => {
+    const checked = S.selCols.has(key);
+    return `<td style="text-align:center"><input type="checkbox"${checked ? ' checked' : ''} style="accent-color:var(--accent)" onchange="toggleColCB('${key}',this.checked)"/></td>`;
+  }).join('') + '</tr>';
+
+  // Criteria + Or rows
+  const critRow = (rowIdx, label) => '<tr><td class="qg-label">' + label + '</td>' + cols.map(key => {
+    if (S.colAgg[key]) {
+      if (rowIdx === 1) return '<td class="qg-note">—</td>';
+      const h = S.having.find(x => x.col === key) || { op: '=', val: '' };
+      return `<td><div class="qg-crit">
+        <select onchange="gridSetCriteria('${key}',0,'op',this.value)">${CRIT_OPS.filter(o => !o.startsWith('IS')).map(o => `<option${o === h.op ? ' selected' : ''}>${o}</option>`).join('')}</select>
+        <input value="${h.val || ''}" oninput="gridSetCriteria('${key}',0,'val',this.value)"/>
+      </div></td>`;
+    }
+    if (!simple) return rowIdx === 0 ? '<td class="qg-note">complex — edit in Sections</td>' : '<td></td>';
+    const entry = (groups[rowIdx] || []).find(w => w.col === key) || { op: '=', val: '' };
+    const isNullOp = ['IS NULL', 'IS NOT NULL'].includes(entry.op);
+    return `<td><div class="qg-crit">
+      <select onchange="gridSetCriteria('${key}',${rowIdx},'op',this.value)">${CRIT_OPS.map(o => `<option${o === entry.op ? ' selected' : ''}>${o}</option>`).join('')}</select>
+      ${isNullOp ? '' : `<input value="${entry.val || ''}" oninput="gridSetCriteria('${key}',${rowIdx},'val',this.value)"/>`}
+    </div></td>`;
+  }).join('') + '</tr>';
+
+  html += critRow(0, 'Criteria');
+  html += critRow(1, 'Or');
+
+  html += '</tbody></table>';
+  if (!simple) html += '<div class="es" style="margin-top:7px">This WHERE clause uses grouping ( ) or more OR-branches than the grid supports — switch to Sections view to edit it.</div>';
+  el.innerHTML = html;
+}
 
 // ══════════════════════════════════════════════════════
 // TABS
@@ -2157,8 +2400,8 @@ document.getElementById('btnExportJson').onclick = () => {
 // ══════════════════════════════════════════════════════
 // DIALECT
 // ══════════════════════════════════════════════════════
-document.querySelectorAll('.dbtn').forEach(b => {
-  b.onclick = () => { document.querySelectorAll('.dbtn').forEach(x => x.classList.remove('on')); b.classList.add('on'); S.dialect = b.dataset.d; renderSQL(); renderSchemaCmd(); updateDDLPlaceholder(); };
+document.querySelectorAll('#dtoggle .dbtn').forEach(b => {
+  b.onclick = () => { document.querySelectorAll('#dtoggle .dbtn').forEach(x => x.classList.remove('on')); b.classList.add('on'); S.dialect = b.dataset.d; renderSQL(); renderSchemaCmd(); updateDDLPlaceholder(); };
 });
 
 // ══════════════════════════════════════════════════════
@@ -2727,6 +2970,10 @@ function applyTheme(theme) {
 let savedTheme = 'dark';
 try { savedTheme = localStorage.getItem('qc-theme') || 'dark'; } catch (e) {}
 applyTheme(savedTheme);
+
+let savedBuilderView = 'grid';
+try { savedBuilderView = localStorage.getItem('qc-builder-view') || 'grid'; } catch (e) {}
+switchBuilderView(savedBuilderView);
 document.getElementById('btnTheme').onclick = () => {
   const next = document.body.classList.contains('light') ? 'dark' : 'light';
   applyTheme(next);

@@ -4,6 +4,7 @@ const { test, expect } = require('@playwright/test');
 test.describe('BETWEEN / NOT BETWEEN WHERE operator (F-031)', () => {
   test('BETWEEN renders two inputs and generates a low/high AND clause', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');
@@ -23,6 +24,7 @@ test.describe('BETWEEN / NOT BETWEEN WHERE operator (F-031)', () => {
 
   test('NOT BETWEEN with a non-numeric bound is quoted and escaped', async ({ page }) => {
     await page.goto('/index.html');
+    await page.click('[data-v="sections"]');
     await page.click('#btnSample');
     await page.click('#btnParse');
     await page.click('#btnAddAll');
